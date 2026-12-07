@@ -688,6 +688,15 @@ footer.site p{max-width:40ch}
 }
 
 /* ---------- app-specific additions ---------- */
+/* The mega menu sits inside nav.main, whose link rules outrank .btn, so its
+   footer buttons need their own colours. */
+@media (min-width:861px){.mega{width:min(980px,calc(100vw - 48px));grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr)}}
+.mega ul a{overflow-wrap:anywhere}
+nav.main .mega-foot a{padding:8px 14px;font-weight:600}
+nav.main .mega-foot .btn-primary,nav.main .mega-foot .btn-primary:hover{background:var(--accent);color:#fff}
+nav.main .mega-foot .btn-primary:hover{background:var(--accent-deep)}
+nav.main .mega-foot .btn-ghost{background:var(--bg);color:var(--ink);border-color:var(--line-2)}
+nav.main .mega-foot .btn-ghost:hover{background:var(--bg);color:var(--accent);border-color:var(--accent)}
 nav.main a.is-active,.has-mega.is-active .mega-btn{color:var(--accent);background:var(--accent-soft)}
 .hero-eyebrow{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.04em;
   border-radius:999px;padding:4px 12px;margin-bottom:16px;background:var(--accent-soft);color:var(--accent-deep)}
