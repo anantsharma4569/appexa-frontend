@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import PageHead from '@/components/PageHead.vue'
 import EnquiryForm from '@/components/EnquiryForm.vue'
 
 defineProps({
@@ -20,38 +21,22 @@ function apply(job) {
   appliedFor.value = job.job_title
   formTop.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
-
-const WHY = [
-  {
-    title: 'Training that counts',
-    text: 'Product and compliance training from day one, including shop-floor and laboratory exposure for non-technical roles.',
-  },
-  {
-    title: 'Clear progression',
-    text: 'Defined review cycles and internal movement between field, production and quality functions.',
-  },
-  {
-    title: 'Stable, growing base',
-    text: 'An expanding product range and distribution network means new territories and new responsibilities regularly.',
-  },
-]
 </script>
 
 <template>
   <div>
+    <PageHead
+      :title="content.content?.careers_heading || 'Careers'"
+      :lede="content.content?.careers_text"
+      :image="content.content?.careers_image"
+      :crumbs="[{ label: 'Careers' }]"
+      :pills="[`${(content.jobs || []).length} open roles`, `${settings.city || 'Muzaffarnagar'} & field`]"
+    />
+
     <section>
       <div class="wrap">
-        <div class="sec-head">
-          <h2>Careers at Appexa</h2>
-          <p>
-            A young company, so the work is broad and the decisions are close to you. Most roles are
-            based in {{ settings.city || 'Muzaffarnagar' }}; field roles cover western Uttar Pradesh
-            and Uttarakhand.
-          </p>
-        </div>
-
-        <div class="grid-3" style="margin-bottom: 2.4rem">
-          <div v-for="item in WHY" :key="item.title" class="card">
+        <div class="rows" style="margin-bottom: 2.8rem">
+          <div v-for="item in content.perks || []" :key="item.title" class="row">
             <h3>{{ item.title }}</h3>
             <p>{{ item.text }}</p>
           </div>

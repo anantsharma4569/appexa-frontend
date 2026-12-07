@@ -1,4 +1,5 @@
 <script setup>
+import PageHead from '@/components/PageHead.vue'
 import CtaBand from '@/components/CtaBand.vue'
 import PersonCard from '@/components/PersonCard.vue'
 
@@ -10,15 +11,16 @@ defineProps({
 
 <template>
   <div>
+    <PageHead
+      :title="content.content?.team_heading || 'Our team'"
+      :lede="content.content?.team_text"
+      :image="content.content?.team_image"
+      :crumbs="[{ label: 'Our team' }]"
+      :pills="[settings.city ? `${settings.city}, UP` : 'Uttar Pradesh', `${(content.team || []).length} departments`]"
+    />
+
     <section>
       <div class="wrap">
-        <div class="sec-head">
-          <h2>Our team</h2>
-          <p>
-            Appexa runs on a small, accountable team across production, quality, regulatory affairs,
-            field sales and support.
-          </p>
-        </div>
 
         <div v-for="group in content.team || []" :key="group.department" class="dept">
           <div class="dept-head">

@@ -15,9 +15,10 @@ const props = defineProps({
 const label = computed(() =>
   props.brand.length > 15 ? `${props.brand.slice(0, 14)}…` : props.brand,
 )
-const known = computed(() =>
-  ['tablets', 'capsules', 'syrups', 'injectables', 'topicals', 'nutra'].includes(props.slug),
-)
+const ART = ['tablets', 'capsules', 'syrups', 'injectables', 'topicals', 'nutra']
+// A category without its own artwork is drawn as an injectable vial.
+const art = computed(() => (ART.includes(props.slug) ? props.slug : 'injectables'))
+const known = computed(() => true)
 const tabletRows = [58, 88]
 const tabletCols = [86, 120, 154]
 </script>
@@ -26,7 +27,7 @@ const tabletCols = [86, 120, 154]
   <img v-if="image" :src="image" :alt="`${brand} pack`" loading="lazy" />
   <svg v-else-if="known" viewBox="0 0 240 150" role="img" :aria-label="`${brand} pack`">
     <!-- tablets: alu-alu blister strip, tablets embossed through the foil -->
-    <template v-if="slug === 'tablets'">
+    <template v-if="art === 'tablets'">
       <ellipse cx="120" cy="136" rx="64" ry="7" fill="#0E5C3F" opacity=".12" />
       <g transform="rotate(-7 120 74)">
         <rect x="50" y="24" width="140" height="100" rx="12" fill="url(#gFoil)" stroke="#AFB9B3" />
@@ -53,7 +54,7 @@ const tabletCols = [86, 120, 154]
     </template>
 
     <!-- capsules: two hard-gelatin capsules, green cap over ivory body -->
-    <template v-else-if="slug === 'capsules'">
+    <template v-else-if="art === 'capsules'">
       <ellipse cx="122" cy="136" rx="58" ry="7" fill="#0E5C3F" opacity=".12" />
       <g v-for="c in [{ x: 44, y: 34, r: -14 }, { x: 66, y: 76, r: 9 }]" :key="c.y"
         :transform="`translate(${c.x} ${c.y}) rotate(${c.r})`">
@@ -70,7 +71,7 @@ const tabletCols = [86, 120, 154]
     </template>
 
     <!-- syrups: amber glass bottle with label and measuring cup -->
-    <template v-else-if="slug === 'syrups'">
+    <template v-else-if="art === 'syrups'">
       <ellipse cx="116" cy="136" rx="54" ry="7" fill="#0E5C3F" opacity=".12" />
       <rect x="100" y="12" width="34" height="17" rx="3" fill="url(#gGreenCap)" />
       <line x1="108" y1="15" x2="108" y2="26" stroke="#0A3F2C" />
@@ -92,7 +93,7 @@ const tabletCols = [86, 120, 154]
     </template>
 
     <!-- injectables: crimp-capped vial beside a sealed ampoule -->
-    <template v-else-if="slug === 'injectables'">
+    <template v-else-if="art === 'injectables'">
       <ellipse cx="116" cy="136" rx="56" ry="7" fill="#0E5C3F" opacity=".12" />
       <rect x="102" y="24" width="24" height="9" rx="2" fill="#17855B" />
       <rect x="94" y="32" width="40" height="15" rx="2" fill="url(#gMetal)" stroke="#9FA9A3" />
@@ -114,7 +115,7 @@ const tabletCols = [86, 120, 154]
     </template>
 
     <!-- topicals: laminated tube with crimped seal -->
-    <template v-else-if="slug === 'topicals'">
+    <template v-else-if="art === 'topicals'">
       <ellipse cx="120" cy="136" rx="50" ry="7" fill="#0E5C3F" opacity=".12" />
       <rect x="104" y="12" width="32" height="25" rx="4" fill="url(#gGreenCap)" />
       <line x1="112" y1="16" x2="112" y2="33" stroke="#0A3F2C" />

@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import PageHead from '@/components/PageHead.vue'
 import EnquiryForm from '@/components/EnquiryForm.vue'
 
 defineProps({
@@ -16,16 +17,17 @@ const purpose = computed(() => String(route.query.purpose || 'Distributor or sto
 </script>
 
 <template>
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Contact us</h2>
-        <p>
-          Distributor appointments, third-party manufacturing, product enquiries or job applications
-          — one form handles all of it.
-        </p>
+  <div>
+    <PageHead
+      :title="content.content?.contact_heading || 'Contact us'"
+      :lede="content.content?.contact_text"
+      :crumbs="[{ label: 'Contact' }]"
+      :pills="['Reply within the hour', settings.business_hours].filter(Boolean)"
+    />
+    <section>
+      <div class="wrap">
+        <EnquiryForm :settings="settings" :purpose="purpose" :product="product" />
       </div>
-      <EnquiryForm :settings="settings" :purpose="purpose" :product="product" />
-    </div>
-  </section>
+    </section>
+  </div>
 </template>

@@ -67,6 +67,11 @@ export const submitEnquiry = createResource({
   url: method('submit_enquiry'),
 })
 
+/** The short lead boxes: no email asked for, recorded as an Enquiry. */
+export const submitLead = createResource({
+  url: method('submit_lead'),
+})
+
 /**
  * Frappe stores attachments as site-relative paths such as /files/photo.png.
  * Served from another domain those would resolve against the frontend, so they

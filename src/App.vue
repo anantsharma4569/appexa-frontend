@@ -6,6 +6,8 @@ import SiteHeader from '@/components/SiteHeader.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import SvgDefs from '@/components/SvgDefs.vue'
 import WhatsAppWidget from '@/components/WhatsAppWidget.vue'
+import FooterBanner from '@/components/FooterBanner.vue'
+import SideRail from '@/components/SideRail.vue'
 
 const content = computed(() => siteContent.data || {})
 const settings = computed(() => content.value.settings || {})
@@ -23,7 +25,9 @@ onMounted(() => {
 <template>
   <a class="skip" href="#content">Skip to content</a>
   <SvgDefs />
-  <SiteHeader :settings="settings" />
+  <SiteHeader :settings="settings" :categories="content.categories || []" :products="content.products || []"
+    :services="content.service_links || []"
+  />
 
   <main id="content">
     <p v-if="siteContent.loading && !siteContent.data" class="loading">Loading…</p>
@@ -37,6 +41,8 @@ onMounted(() => {
     <RouterView v-else :content="content" :settings="settings" />
   </main>
 
-  <SiteFooter :settings="settings" />
+  <FooterBanner :settings="settings" :content="content.content || {}" />
+  <SiteFooter :settings="settings" :categories="content.categories || []" />
+  <SideRail />
   <WhatsAppWidget :number="settings.whatsapp_number" :topics="content.whatsapp_topics || []" />
 </template>
