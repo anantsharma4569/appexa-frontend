@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const props = defineProps({
   number: { type: String, default: '' },
@@ -7,6 +7,19 @@ const props = defineProps({
 })
 
 const open = ref(false)
+const root = ref(null)
+
+// Close on Escape or a click anywhere outside the widget.
+const onKey = (event) => event.key === 'Escape' && (open.value = false)
+const onClick = (event) => root.value && !root.value.contains(event.target) && (open.value = false)
+onMounted(() => {
+  document.addEventListener('keydown', onKey)
+  document.addEventListener('click', onClick)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onKey)
+  document.removeEventListener('click', onClick)
+})
 
 function link(topic) {
   return `https://wa.me/${props.number}?text=${encodeURIComponent(topic.message_template)}`
@@ -14,8 +27,8 @@ function link(topic) {
 </script>
 
 <template>
-  <div v-if="number" class="wa">
-    <div v-if="open" class="wa-panel" role="dialog" aria-label="Chat with Appexa on WhatsApp">
+  <div v-if="number" ref="root" class="wa">
+    <div v-if="open" class="wa-panel open" role="dialog" aria-label="Chat with Appexa on WhatsApp">
       <div class="wa-head">
         <span class="ic" aria-hidden="true">
           <svg viewBox="0 0 32 32" fill="currentColor">
